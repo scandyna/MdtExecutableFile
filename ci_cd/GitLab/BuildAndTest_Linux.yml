@@ -13,7 +13,6 @@ include:
   variables:
     CONAN_PROFILE_BUILD: linux_gcc8_x86_64
     CONAN_PROFILE_HOST: linux_ubuntu-18.04_gcc8_x86_64_qt_widgets_modules_boost
-    INSTALL_PREFIX: /opt/MdtDeployUtils
   extends: .build_linux
 
 build_linux_gcc8_x86_64_debug:
@@ -65,7 +64,6 @@ test_linux_gcc8_x86_64_release:
   variables:
     CONAN_PROFILE_BUILD: linux_clang10_x86_64_libc++
     CONAN_PROFILE_HOST: linux_ubuntu-18.04_clang10_x86_64_libc++_qt_widgets_modules_boost
-    INSTALL_PREFIX: /opt/MdtDeployUtils
 
 # Build with LTO fails
 # https://gitlab.com/scandyna/mdtdeployutils/-/jobs/3676633580

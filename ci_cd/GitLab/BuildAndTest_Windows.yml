@@ -13,7 +13,6 @@ include:
     CONAN_PROFILE_BUILD: windows_gcc8_x86_64
     CONAN_PROFILE_HOST: windows_gcc8_x86_64_qt_widgets_modules_boost
     CMAKE_GENERATOR: "MinGW Makefiles"
-    INSTALL_PREFIX: /opt/MdtDeployUtils
 
 
 build_Windows_gcc8_x86_64_Debug:
@@ -44,7 +43,6 @@ test_Windows_gcc8_x86_64_Debug:
   variables:
     CONAN_PROFILE_BUILD: windows_msvc16_x86_64
     CONAN_PROFILE_HOST: windows_msvc16_x86_64_qt_widgets_modules_boost
-    INSTALL_PREFIX: /opt/MdtDeployUtils
 
 build_Windows_msvc16_x86_64_Debug:
   variables:
