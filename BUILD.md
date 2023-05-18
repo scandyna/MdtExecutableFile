@@ -17,6 +17,7 @@ Some tools are required to build MdtExecutableFile:
 
 Additional tools are required to generate the documentation:
  - Doxygen
+ - [PlantUML](https://plantuml.com)
  - Sphinx
 
 For a overview how to install them, see https://gitlab.com/scandyna/build-and-install-cpp
