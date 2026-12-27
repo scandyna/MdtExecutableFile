@@ -113,6 +113,15 @@ if( (${CMAKE_CXX_COMPILER_ID} MATCHES "GNU") AND (CMAKE_CXX_COMPILER_VERSION VER
   add_compile_options(-Wno-noexcept-type)
 endif()
 
+# TODO: remove as soon as possible
+# Workaround for array-bounds, stringop-overread warning (like array subscript i is outside array bounds of ‘int [N]’)
+# See: https://gitlab.com/scandyna/mdtrailwaycablelist/-/issues/8
+# Maybe: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=111415
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+  message(DEBUG "Workaround array-bounds, stringop-overread warning with Gcc")
+  add_compile_options(-Wno-array-bounds -Wno-stringop-overread)
+endif()
+
 # https://gitlab.com/scandyna/mdtexecutablefile/-/issues/4
 if(${CMAKE_CXX_COMPILER_ID} MATCHES "GNU")
   add_compile_options(-Wno-error=maybe-uninitialized)
