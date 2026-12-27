@@ -19,7 +19,7 @@ QVariant HeaderTableGraphicsItemMapId::toQVariant() const noexcept
 
 bool HeaderTableGraphicsItemMapId::isValidQVariant(const QVariant & value) noexcept
 {
-  const auto type = static_cast<QMetaType::Type>( value.type() );
+  const auto type = static_cast<QMetaType::Type>( value.metaType().id() );
   if(type != QMetaType::ULongLong){
     return false;
   }

@@ -4,7 +4,7 @@
  ** MdtExecutableFile
  ** C++ library to help reading and partially editing some binary files like ELF and Pe.
  **
- ** Copyright (C) 2021-2023 Philippe Steinmann.
+ ** Copyright (C) 2021-2026 Philippe Steinmann.
  **
  *****************************************************************************************/
 #ifndef MDT_EXECUTABLE_FILE_PE_FILE_READER_H
@@ -20,7 +20,6 @@
 #include <QCoreApplication>
 #include <QtGlobal>
 #include <QString>
-#include <QStringRef>
 #include <QStringList>
 #include <QObject>
 #include <string>
@@ -395,7 +394,7 @@ namespace Mdt{ namespace ExecutableFile{ namespace Pe{
 
     if( (charArray.data[0] == '/') && !stringTable.isEmpty() ){
       bool numOk = false;
-      const int offset = name.rightRef(name.size()-1).toInt(&numOk);
+      const int offset = name.right(name.size()-1).toInt(&numOk);
       if( !numOk || (offset < 4) || !stringTable.isInRange(offset) ){
         const QString message = tr("section %1 is a invalid offset to the COFF string table")
                                 .arg(name);

@@ -1,7 +1,7 @@
 # Distributed under the OSI-approved BSD 3-Clause License.  See accompanying
 # file Copyright.txt or https://cmake.org/licensing for details.
 
-cmake_minimum_required(VERSION 3.15)
+cmake_minimum_required(VERSION 3.22)
 
 # CMAKE_PREFIX_PATH is empty before any call to project()
 # Because set_project_version() does not exist,
@@ -128,20 +128,20 @@ endif()
 # Paths to dependencies
 #######################
 
-include(AddQt5ToCMakePrefixPath)
-
-set(QT_PREFIX_PATH CACHE PATH "Path to the root of Qt distribution. (For example: /opt/qt/Qt5/5.13.0/gcc_64). If empty, system distribution is considered.")
-add_qt5_to_cmake_prefix_path("${QT_PREFIX_PATH}")
+# include(AddQt5ToCMakePrefixPath)
+# 
+# set(QT_PREFIX_PATH CACHE PATH "Path to the root of Qt distribution. (For example: /opt/qt/Qt5/5.13.0/gcc_64). If empty, system distribution is considered.")
+# add_qt5_to_cmake_prefix_path("${QT_PREFIX_PATH}")
 
 #######################
 # Dependencies
 #######################
 
 find_package(Threads REQUIRED)
-find_package(Qt5 REQUIRED COMPONENTS Core)
+find_package(Qt6 REQUIRED COMPONENTS Core)
 
 if(BUILD_APPS)
-  find_package(Qt5 REQUIRED COMPONENTS Widgets)
+  find_package(Qt6 REQUIRED COMPONENTS Widgets)
 endif()
 
 # DeployUtils_Core uses Boost Graph
@@ -151,11 +151,11 @@ endif()
 
 if(BUILD_TESTS)
   find_package(Catch2 REQUIRED)
-  find_package(Qt5 REQUIRED COMPONENTS Test)
+  find_package(Qt6 REQUIRED COMPONENTS Test)
 endif()
 
 if(BUILD_BENCHMARKS)
-  find_package(Qt5 REQUIRED COMPONENTS Test)
+  find_package(Qt6 REQUIRED COMPONENTS Test)
 endif()
 
 if(BUILD_DOCS)
@@ -218,7 +218,7 @@ add_definitions(-DQT_NO_CAST_DEFINITIONS -DQT_NO_CAST_FROM_ASCII -DQT_NO_CAST_TO
 # add_compile_definitions(QT_DISABLE_DEPRECATED_BEFORE=0x050F00)
 
 # TODO: remove before migrate to Qt6
-add_compile_definitions(QT_NO_DEPRECATED_WARNINGS=1)
+# add_compile_definitions(QT_NO_DEPRECATED_WARNINGS=1)
 
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTOUIC ON)

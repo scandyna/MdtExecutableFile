@@ -4,13 +4,14 @@
  ** MdtExecutableFile
  ** C++ library to help reading and partially editing some binary files like ELF and Pe.
  **
- ** Copyright (C) 2021-2023 Philippe Steinmann.
+ ** Copyright (C) 2021-2026 Philippe Steinmann.
  **
  *****************************************************************************************/
 #include "TestFileUtils.h"
 #include <QFile>
 #include <QFileInfo>
 #include <QTextStream>
+#include <QStringConverter>
 #include <QDir>
 #include <QProcess>
 #include <QDebug>
@@ -64,7 +65,7 @@ bool writeTextFileUtf8(QFile & file, const QString & content)
   assert( QFileInfo(file).isFile() );
 
   QTextStream out(&file);
-  out.setCodec("UTF-8");
+  out.setEncoding(QStringConverter::Utf8);
   out << content;
 
   return true;
@@ -95,7 +96,7 @@ QString readTextFileUtf8(const QString & filePath)
   }
 
   QTextStream in(&file);
-  in.setCodec("UTF-8");
+  in.setEncoding(QStringConverter::Utf8);
   content = in.readAll();
 
   file.close();

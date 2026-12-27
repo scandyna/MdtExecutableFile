@@ -4,7 +4,7 @@
  ** MdtExecutableFile
  ** C++ library to help reading and partially editing some binary files like ELF and Pe.
  **
- ** Copyright (C) 2023-2023 Philippe Steinmann.
+ ** Copyright (C) 2023-2026 Philippe Steinmann.
  **
  *****************************************************************************************/
 #include "MainWindow.h"
@@ -28,8 +28,6 @@
 #include <QItemSelectionModel>
 
 #include <QFileDialog>
-
-#include <QMatrix>
 #include <QDebug>
 
 #include <QCoreApplication>
@@ -102,21 +100,21 @@ void MainWindow::layoutViewZoomIn()
 {
   mUi.layoutView->scale(1.2, 1.0);
   
-  qDebug() << "after zoom in matrix: " << mUi.layoutView->matrix();
+  qDebug() << "after zoom in matrix: " << mUi.layoutView->transform();
 }
 
 void MainWindow::layoutViewZoomOut()
 {
   mUi.layoutView->scale(1.0/1.2, 1.0);
 
-  qDebug() << "after zoom out matrix: " << mUi.layoutView->matrix();
+  qDebug() << "after zoom out matrix: " << mUi.layoutView->transform();
 }
 
 void MainWindow::layoutViewZoomOriginal()
 {
-  mUi.layoutView->resetMatrix();
+  mUi.layoutView->resetTransform();
   
-  qDebug() << "original matrix: " << mUi.layoutView->matrix();
+  qDebug() << "original matrix: " << mUi.layoutView->transform();
 }
 
 void MainWindow::layoutViewZoomFitBest()

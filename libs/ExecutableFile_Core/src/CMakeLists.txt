@@ -27,7 +27,7 @@ target_include_directories(Mdt_ExecutableFileCore
 
 target_link_libraries(Mdt_ExecutableFileCore
   PUBLIC
-    Qt5::Core
+    Qt6::Core
     Mdt::ExecutableFile_Common
   PRIVATE
     Mdt::ExecutableFileElf

@@ -37,8 +37,8 @@ TEST_CASE("isValidQVariant")
      * but the constructor taking QMetaType is deleted.
      * In Qt6, we should use the constructor taking QMetaType.
      */
-//     const QVariant variant = QVariant(QMetaType::ULongLong);
-    const QVariant variant = QVariant(QVariant::ULongLong);
+//     const QVariant variant = QVariant(QMetaType(QMetaType::ULongLong));
+    const QVariant variant = QVariant(QMetaType(QMetaType::ULongLong));
 
     REQUIRE( !HeaderTableGraphicsItemMapId::isValidQVariant(variant) );
   }

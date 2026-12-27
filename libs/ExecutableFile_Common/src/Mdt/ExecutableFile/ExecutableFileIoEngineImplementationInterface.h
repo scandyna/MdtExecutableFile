@@ -4,7 +4,7 @@
  ** MdtExecutableFile
  ** C++ library to help reading and partially editing some binary files like ELF and Pe.
  **
- ** Copyright (C) 2021-2023 Philippe Steinmann.
+ ** Copyright (C) 2021-2026 Philippe Steinmann.
  **
  *****************************************************************************************/
 #ifndef MDT_EXECUTABLE_FILE_EXECUTABLE_FILE_IO_ENGINE_IMPLEMENTATION_INTERFACE_H
@@ -58,6 +58,14 @@ namespace Mdt{ namespace ExecutableFile{
      * \exception FileOpenError
      */
     void openFile(const QFileInfo & fileInfo, ExecutableFileOpenMode mode);
+
+    /*! \brief Open a file
+     */
+    inline
+    void openFile(const QString & filePath, ExecutableFileOpenMode mode)
+    {
+      openFile(QFileInfo(filePath), mode);
+    }
 
     /*! \brief Check if this engine has a open file
      *

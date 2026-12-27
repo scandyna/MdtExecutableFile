@@ -67,7 +67,7 @@ This permits to have personal binary repository,
 avoiding to recompile everything everytime.
 This becomes more important for dependencies like Qt.
 
-This requires modifications in the `settings.yml` Conan configuration,
+This requires modifications in the `settings_user.yml` Conan configuration,
 and also some profile files.
 See my [conan-config repository](https://gitlab.com/scandyna/conan-config) for more informations.
 
@@ -77,13 +77,13 @@ Some following sections will rely on Conan profiles.
 
 This is a example on Linux using gcc:
 ```bash
-conan install --profile:build linux_gcc8_x86_64 --profile:host linux_ubuntu-18.04_gcc8_x86_64_qt_widgets_modules_boost --settings:build build_type=Release --settings:host build_type=Debug --build=missing ..
+conan install --output-folder . --profile:build $CONAN_PROFILE_BUILD --profile:host $CONAN_PROFILE_HOST --settings:build build_type=Release --settings:host build_type=$BUILD_TYPE --options:host "&:shared=$BUILD_SHARED_LIBS"  ..
 ```
 
 Configure MdtExecutableFile:
 ```bash
 source conanbuild.sh
-cmake -DCMAKE_TOOLCHAIN_FILE=conan_toolchain.cmake -DBUILD_TESTS=ON -DCMAKE_BUILD_TYPE=Debug ..
+cmake -DCMAKE_TOOLCHAIN_FILE=conan_toolchain.cmake -DBUILD_TESTS=ON -DCMAKE_BUILD_TYPE=$BUILD_TYPE ..
 cmake-gui .
 ```
 

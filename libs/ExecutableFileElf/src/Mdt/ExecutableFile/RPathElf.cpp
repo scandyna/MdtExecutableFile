@@ -4,7 +4,7 @@
  ** MdtExecutableFile
  ** C++ library to help reading and partially editing some binary files like ELF and Pe.
  **
- ** Copyright (C) 2021-2023 Philippe Steinmann.
+ ** Copyright (C) 2021-2026 Philippe Steinmann.
  **
  *****************************************************************************************/
 #include "RPathElf.h"
@@ -59,7 +59,7 @@ RPathEntry RPathElf::rPathEntryFromString(const QString & path)
 RPath RPathElf::rPathFromString(const QString & rpathString)
 {
   RPath rpath;
-  const QStringList rpathStringList = rpathString.split(QLatin1Char(':'), QString::SkipEmptyParts);
+  const QStringList rpathStringList = rpathString.split(QLatin1Char(':'), Qt::SkipEmptyParts);
 
   for(const QString & path : rpathStringList){
     rpath.appendEntry( rPathEntryFromString(path) );

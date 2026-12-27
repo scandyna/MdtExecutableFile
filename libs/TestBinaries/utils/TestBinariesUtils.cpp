@@ -4,7 +4,7 @@
  ** MdtExecutableFile
  ** C++ library to help reading and partially editing some binary files like ELF and Pe.
  **
- ** Copyright (C) 2023-2023 Philippe Steinmann.
+ ** Copyright (C) 2023-2026 Philippe Steinmann.
  **
  *****************************************************************************************/
 #include "TestBinariesUtils.h"
@@ -12,22 +12,22 @@
 #include <cassert>
 
 
-QString qt5CoreFilePath()
+QString qt6CoreFilePath()
 {
-  auto path = QString::fromLocal8Bit(QT5_CORE_FILE_PATH);
+  auto path = QString::fromLocal8Bit(QT6_CORE_FILE_PATH);
   assert( QFileInfo(path).isAbsolute() );
 
   return path;
 }
 
-QString qt5CoreFileName()
+QString qt6CoreFileName()
 {
-  return QFileInfo( qt5CoreFilePath() ).fileName();
+  return QFileInfo( qt6CoreFilePath() ).fileName();
 }
 
-bool containsQt5Core(const QStringList & libraries)
+bool containsQt6Core(const QStringList & libraries)
 {
-  return libraries.contains( qt5CoreFileName() );
+  return libraries.contains( qt6CoreFileName() );
 }
 
 

@@ -4,7 +4,7 @@
  ** MdtExecutableFile
  ** C++ library to help reading and partially editing some binary files like ELF and Pe.
  **
- ** Copyright (C) 2021-2023 Philippe Steinmann.
+ ** Copyright (C) 2021-2026 Philippe Steinmann.
  **
  *****************************************************************************************/
 #ifndef MDT_EXECUTABLE_FILE_ELF_FILE_WRITER_H
@@ -207,7 +207,9 @@ namespace Mdt{ namespace ExecutableFile{ namespace Elf{
     if( !file.symTab().isEmpty() ){
       setSymbolTableToMap(map, file.symTab(), file.fileHeader().ident);
     }
-    setSymbolTableToMap(map, file.dynSym(), file.fileHeader().ident);
+    if( !file.dynSym().isEmpty() ){
+      setSymbolTableToMap(map, file.dynSym(), file.fileHeader().ident);
+    }
 
     setDynamicSectionToMap( map, file.dynamicSectionHeader(), file.dynamicSection(), file.fileHeader() );
     setStringTableToMap( map, file.headers().dynamicStringTableSectionHeader(), file.dynamicSection().stringTable() );

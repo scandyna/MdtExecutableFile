@@ -78,7 +78,7 @@ target_include_directories(Mdt_ExecutableFileElf
 
 target_link_libraries(Mdt_ExecutableFileElf
   PUBLIC
-    Qt5::Core
+    Qt6::Core
     Mdt::ExecutableFile_Common
 #   PRIVATE
 #     Boost::boost

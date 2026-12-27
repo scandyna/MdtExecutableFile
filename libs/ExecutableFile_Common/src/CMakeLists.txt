@@ -45,7 +45,7 @@ target_include_directories(Mdt_ExecutableFile_Common
 
 target_link_libraries(Mdt_ExecutableFile_Common
   PUBLIC
-    Qt5::Core
+    Qt6::Core
 #   PRIVATE
 #     Boost::boost
 )

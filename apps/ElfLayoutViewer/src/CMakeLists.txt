@@ -37,7 +37,7 @@ target_include_directories(ElfLayoutViewer
 
 target_link_libraries(ElfLayoutViewer
   PUBLIC
-    Qt5::Widgets
+    Qt6::Widgets
     Mdt::ExecutableFileElf
 )
 

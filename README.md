@@ -42,10 +42,10 @@ int main(int argc, char **argv)
 Create (or update) `conanfile.txt`:
 ```txt
 [requires]
-MdtExecutableFileCore/x.y.z@scandyna/testing
+mdtexecutablefilecore/x.y.z@scandyna/testing
 
 [test_requires]
-MdtCMakeModules/x.y.z@scandyna/testing
+mdtcmakemodules/x.y.z@scandyna/testing
 
 [generators]
 CMakeDeps
@@ -58,11 +58,11 @@ Update your CMakeLists.txt to use the required libraries:
 cmake_minimum_required(VERSION 3.15)
 project(MyApp)
 
-find_package(Qt5 REQUIRED COMPONENTS Gui)
+find_package(Qt6 REQUIRED COMPONENTS Gui)
 find_package(Mdt0 REQUIRED COMPONENTS ExecutableFileCore)
 
 add_executable(myTool myTool.cpp)
-target_link_libraries(myTool PRIVATE Mdt0::ExecutableFileCore Qt5::Gui)
+target_link_libraries(myTool PRIVATE Mdt0::ExecutableFileCore Qt6::Gui)
 ```
 
 # Work on MdtExecutableFile

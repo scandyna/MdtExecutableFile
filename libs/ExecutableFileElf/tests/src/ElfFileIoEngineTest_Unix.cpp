@@ -4,7 +4,7 @@
  ** MdtExecutableFile
  ** C++ library to help reading and partially editing some binary files like ELF and Pe.
  **
- ** Copyright (C) 2021-2023 Philippe Steinmann.
+ ** Copyright (C) 2021-2026 Philippe Steinmann.
  **
  *****************************************************************************************/
 #include "catch2/catch.hpp"
@@ -83,7 +83,7 @@ TEST_CASE("getNeededSharedLibraries")
     engine.openFile( testSharedLibraryFilePath(), ExecutableFileOpenMode::ReadOnly );
     libraries = engine.getNeededSharedLibraries();
     REQUIRE( !libraries.isEmpty() );
-    REQUIRE( containsQt5Core(libraries) );
+    REQUIRE( containsQt6Core(libraries) );
     engine.close();
   }
 
@@ -93,7 +93,7 @@ TEST_CASE("getNeededSharedLibraries")
     libraries = engine.getNeededSharedLibraries();
     REQUIRE( !libraries.isEmpty() );
     REQUIRE( containsTestSharedLibrary(libraries) );
-    REQUIRE( containsQt5Core(libraries) );
+    REQUIRE( containsQt6Core(libraries) );
     engine.close();
   }
 }
@@ -171,8 +171,8 @@ TEST_CASE("open_2_consecutive_files_with_1_instance")
    * Open a big library first
    */
 
-  engine.openFile( qt5CoreFilePath(), ExecutableFileOpenMode::ReadOnly );
-  REQUIRE( engine.getSoName() == QLatin1String("libQt5Core.so.5") );
+  engine.openFile( qt6CoreFilePath(), ExecutableFileOpenMode::ReadOnly );
+  REQUIRE( engine.getSoName() == QLatin1String("libQt6Core.so.6") );
   engine.close();
 
   engine.openFile( testSharedLibraryFilePath(), ExecutableFileOpenMode::ReadOnly );

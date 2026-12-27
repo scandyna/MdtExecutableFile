@@ -30,7 +30,7 @@ mdt_add_test(
 mdt_add_test(
   NAME ELV_SectionGraphicsItemTest
   TARGET elv_SectionGraphicsItemTest
-  DEPENDENCIES Mdt::ElfLayoutViewer Qt5::Test
+  DEPENDENCIES Mdt::ElfLayoutViewer Qt6::Test
   SOURCE_FILES
     src/SectionGraphicsItemTest.cpp
 )
@@ -46,7 +46,7 @@ mdt_add_test(
 mdt_add_test(
   NAME ELV_SegmentGraphicsItemTest
   TARGET elv_SegmentGraphicsItemTest
-  DEPENDENCIES Mdt::ElfLayoutViewer Qt5::Test
+  DEPENDENCIES Mdt::ElfLayoutViewer Qt6::Test
   SOURCE_FILES
     src/SegmentGraphicsItemTest.cpp
 )
@@ -82,7 +82,7 @@ mdt_add_test(
 mdt_add_test(
   NAME ELV_SectionHeaderTableModelQTLTest
   TARGET elv_SectionHeaderTableModelQTLTest
-  DEPENDENCIES Mdt::ElfLayoutViewer Qt5::Test
+  DEPENDENCIES Mdt::ElfLayoutViewer Qt6::Test
   SOURCE_FILES
     src/SectionHeaderTableModelQTLTest.cpp
 )
@@ -101,7 +101,7 @@ mdt_add_test(
 mdt_add_test(
   NAME ELV_ProgramHeaderTableModelQTLTest
   TARGET elv_ProgramHeaderTableModelQTLTest
-  DEPENDENCIES Mdt::ElfLayoutViewer Qt5::Test
+  DEPENDENCIES Mdt::ElfLayoutViewer Qt6::Test
   SOURCE_FILES
     src/ProgramHeaderTableModelQTLTest.cpp
 )
@@ -125,7 +125,7 @@ mdt_add_test(
 mdt_add_test(
   NAME ELV_LayoutViewGraphicsSceneTest
   TARGET elv_LayoutViewGraphicsSceneTest
-  DEPENDENCIES Mdt::ElfLayoutViewer Qt5::Test
+  DEPENDENCIES Mdt::ElfLayoutViewer Qt6::Test
   SOURCE_FILES
     src/LayoutViewGraphicsSceneTest.cpp
 )

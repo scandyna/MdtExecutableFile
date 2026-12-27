@@ -16,6 +16,6 @@ target_include_directories(TestLib
 
 target_link_libraries(TestLib
   PUBLIC
-    Qt5::Core
+    Qt6::Core
     Mdt::ExecutableFile_Common
 )

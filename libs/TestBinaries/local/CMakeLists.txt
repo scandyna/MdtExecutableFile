@@ -13,7 +13,7 @@ target_include_directories(testSharedLibrary
 )
 target_link_libraries(testSharedLibrary
   PRIVATE
-    Qt5::Core
+    Qt6::Core
 )
 
 add_executable(
@@ -23,7 +23,7 @@ add_executable(
 target_link_libraries(testExecutableDynamic
   PRIVATE
     testSharedLibrary
-    Qt5::Core
+    Qt6::Core
 )
 # On MSVC, also check that delay load libraries works
 if(MSVC)
