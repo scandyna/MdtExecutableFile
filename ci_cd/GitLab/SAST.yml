@@ -6,9 +6,6 @@
 # Note that environment variables can be set in several places
 # See https://docs.gitlab.com/ee/ci/variables/#cicd-variable-precedence
 
-include:
-  - local: 'ci_cd/GitLab/Common.yml'
-
 sast:
   stage: test
 include:
