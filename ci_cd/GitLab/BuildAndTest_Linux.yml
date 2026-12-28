@@ -29,3 +29,6 @@ include:
         - build/**/*.o
         - build/**/*.d
   - component: $CI_SERVER_FQDN/scandyna/gitlab-ci-cd-cpp-components/BuildAndTest_Ubuntu-24-04_gcc13_x86_64_ASanUBSan@0.3.4
+      artifacts_exclude:
+        - build/**/*.o
+        - build/**/*.d
