@@ -1,6 +1,6 @@
 
 include:
-  - component: $CI_SERVER_FQDN/scandyna/gitlab-ci-cd-cpp-components/BuildApiDoc@0.3.4
+  - component: $CI_SERVER_FQDN/scandyna/gitlab-ci-cd-cpp-components/BuildApiDoc@0.3.5
     inputs:
       cmake_doc_option_string: '-DBUILD_DOCS=ON'
 
