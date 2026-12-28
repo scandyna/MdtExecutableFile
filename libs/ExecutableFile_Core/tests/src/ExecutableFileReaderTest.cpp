@@ -109,10 +109,10 @@ TEST_CASE("isExecutableOrSharedLibrary")
 }
 
 /*
- * MSVC allways adds debug symbols,
- * so this test will fail for Release build
+ * MSVC and MinGW on Windows always add debug symbols,
+ * so this test will fail for Release build on Windows
  */
-#ifndef COMPILER_IS_MSVC
+#if !defined(COMPILER_IS_MSVC) && !defined(Q_OS_WIN)
 TEST_CASE("containsDebugSymbols")
 {
   ExecutableFileReader reader;
@@ -132,4 +132,4 @@ TEST_CASE("containsDebugSymbols")
     reader.close();
   }
 }
-#endif // #ifndef COMPILER_IS_MSVC
+#endif // #if !defined(COMPILER_IS_MSVC) && !defined(Q_OS_WIN)
