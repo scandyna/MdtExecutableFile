@@ -15,6 +15,7 @@ include:
     inputs:
       build_type: 'Debug'
       shared_libs: 'True'
+      artifacts_exclude:
         - build/**/*.o
         - build/**/*.d
         - build/**/*.obj
