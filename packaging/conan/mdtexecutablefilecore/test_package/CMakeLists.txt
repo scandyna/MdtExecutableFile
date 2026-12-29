@@ -24,4 +24,4 @@ target_link_libraries(executableFile_Test
 )
 
 add_test(NAME ExecutableFile_Test COMMAND executableFile_Test)
-mdt_set_test_library_env_path(NAME ExecutableFile_Test TARGET executableFile_Test)
+# mdt_set_test_library_env_path(NAME ExecutableFile_Test TARGET executableFile_Test)
