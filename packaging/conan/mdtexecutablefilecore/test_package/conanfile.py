@@ -27,4 +27,5 @@ class MdtExecutableFileCoreTest(ConanFile):
 
   def test(self):
     cmake = CMake(self)
-    cmake.ctest(env="conanrun", cli_args=["--output-on-failure", "-V"])
+    cmake.ctest(cli_args=["--output-on-failure", "-V"])
+    # cmake.ctest(env="conanrun", cli_args=["--output-on-failure", "-V"])
