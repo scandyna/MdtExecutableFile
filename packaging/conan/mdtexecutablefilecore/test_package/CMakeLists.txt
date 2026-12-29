@@ -14,13 +14,13 @@ enable_testing()
 
 
 find_package(Mdt0 REQUIRED COMPONENTS ExecutableFileCore)
-find_package(Qt5 REQUIRED COMPONENTS Core)
+find_package(Qt6 REQUIRED COMPONENTS Core)
 
 add_executable(executableFile_Test main.cpp)
 
 target_link_libraries(executableFile_Test
   PRIVATE
-    Mdt0::ExecutableFileCore Qt5::Core
+    Mdt0::ExecutableFileCore Qt6::Core
 )
 
 add_test(NAME ExecutableFile_Test COMMAND executableFile_Test)
